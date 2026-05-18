@@ -1,7 +1,11 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import { useEffect, useState } from "react";
+import axios from "axios";
+
 
 export default function ViewNotices() {
+  /*
   const notices = [
     {
       icon: "fa-credit-card",
@@ -32,6 +36,29 @@ export default function ViewNotices() {
         "Visitor entry timings have been updated from 4 PM to 7 PM for all hostel blocks.",
     },
   ];
+  */
+
+  const [notices, setNotices] = useState([]);
+
+ useEffect(() => {
+  const fetchNotices = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const res = await axios.get(
+        "http://localhost:5000/api/notices",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setNotices(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  fetchNotices();
+}, []);
 
   return (
     <div

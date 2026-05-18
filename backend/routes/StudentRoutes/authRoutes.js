@@ -4,7 +4,7 @@ const router = express.Router();
 const {
   registerStudent,
   loginStudent,
-} = require("../controllers/authController");
+} = require("../../controllers/authController");
 
 router.post("/register", registerStudent);
 router.post("/login", loginStudent);

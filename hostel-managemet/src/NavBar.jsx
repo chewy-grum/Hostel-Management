@@ -5,11 +5,16 @@ function NavBar() {
   const navigate = useNavigate();
 
   // Get user data from localStorage
-  const user = JSON.parse(localStorage.getItem("user"));
+  const userData = localStorage.getItem("user");
+
+  const user = userData && userData !== "undefined"
+    ? JSON.parse(userData)
+    : null;
 
   // Logout Function
   const handleLogout = () => {
     localStorage.removeItem("user");
+    localStorage.removeItem("token");
     navigate("/login");
   };
 
@@ -86,14 +91,13 @@ function NavBar() {
 
               {!user && (
                 <li className="nav-item dropdown">
-                  <a
-                    className="nav-link dropdown-toggle fw-semibold"
-                    href="#"
-                    role="button"
+                  <button
+                    className="nav-link dropdown-toggle fw-semibold border-0 bg-transparent"
+                    type="button"
                     data-bs-toggle="dropdown"
                   >
                     Login
-                  </a>
+                  </button>
 
                   <ul className="dropdown-menu shadow border-0">
                     <li>
@@ -122,16 +126,15 @@ function NavBar() {
               {user && (
                 <li className="nav-item dropdown ms-2">
 
-                  <a
-                    className="nav-link dropdown-toggle fw-semibold d-flex align-items-center"
-                    href="#"
-                    role="button"
+                  <button
+                    className="nav-link dropdown-toggle fw-semibold d-flex align-items-center border-0 bg-transparent"
+                    type="button"
                     data-bs-toggle="dropdown"
                   >
                     <i className="fa-solid fa-user-circle fs-4 text-primary me-2"></i>
 
                     {user.name}
-                  </a>
+                  </button>
 
                   <ul className="dropdown-menu dropdown-menu-end shadow border-0 p-3">
 

@@ -3,13 +3,13 @@ const express = require("express");
 const router = express.Router();
 
 const auth =
-  require("../middleware/authMiddleware");
+  require("../../middleware/authMiddleware");
 
 const {
   addComplaint,
   getComplaints,
 } = require(
-  "../controllers/complaintController"
+  "../../controllers/complaintController"
 );
 
 router.post(

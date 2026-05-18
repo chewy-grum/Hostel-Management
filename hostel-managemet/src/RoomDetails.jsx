@@ -1,7 +1,10 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export default function HostelRoomDetails() {
+/*
   const rooms = [
     {
       title: "Single Room",
@@ -43,6 +46,24 @@ export default function HostelRoomDetails() {
       ],
     },
   ];
+*/
+
+const [rooms, setRooms] =
+  useState([]);
+
+useEffect(() => {
+  const fetchRooms =
+    async () => {
+      try {
+        const res =
+          await axios.get("http://localhost:5000/api/rooms");
+        setRooms(res.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+  fetchRooms();
+}, []);
 
   return (
     <div
@@ -57,7 +78,7 @@ export default function HostelRoomDetails() {
         <div className="container">
           <a className="navbar-brand fw-bold" href="#" style={{ color: "#4f46e5" }}>
             <i className="fa-solid fa-building me-2"></i>
-            Hostel Management
+            Student Portal
           </a>
 
           <a href="/student_portal" className="btn btn-outline-primary rounded-pill px-4">
